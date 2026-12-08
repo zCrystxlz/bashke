@@ -194,6 +194,7 @@ footer .in{display:flex;flex-direction:column;gap:10px}
     <div class="lang" role="group" aria-label="Sprache / Gjuha">
       <button type="button" id="lang-de" data-lang="de" aria-label="Deutsch"><svg class="flag" viewBox="0 0 5 3" aria-hidden="true"><rect width="5" height="1" fill="#000"/><rect y="1" width="5" height="1" fill="#DD0000"/><rect y="2" width="5" height="1" fill="#FFCE00"/></svg></button>
       <button type="button" id="lang-sq" data-lang="sq" aria-label="Shqip"><svg class="flag" viewBox="0 0 70 50" aria-hidden="true"><rect width="70" height="50" fill="#E41E20"/><g fill="#000"><path d="M32 17h6l1 14-2 4 3 6h-4l-2-4-2 4h-4l3-6-2-4z"/><path d="M32 19C26 15 19 12 12 12c2 2 3 3 3 4-2 0-3 1-4 1 2 1 3 2 4 3-2 0-3 1-4 2 2 0 4 1 5 2-1 1-2 2-2 3 3 0 6 0 9-1-1 1-1 2-1 3 4-1 7-3 9-6z"/><path d="M38 19c6-4 13-7 20-7-2 2-3 3-3 4 2 0 3 1 4 1-2 1-3 2-4 3 2 0 3 1 4 2-2 0-4 1-5 2 1 1 2 2 2 3-3 0-6 0-9-1 1 1 1 2 1 3-4-1-7-3-9-6z"/><path d="M33 17c-1-3-2-5-4-6l-3 1 2 1-1 1c2 0 3 1 3 2zM37 17c1-3 2-5 4-6l3 1-2 1 1 1c-2 0-3 1-3 2z"/></g></svg></button>
+      <button type="button" id="lang-en" data-lang="en" aria-label="English"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="ukc"><rect width="60" height="30"/></clipPath><clipPath id="ukt"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#ukc)"><rect width="60" height="30" fill="#012169"/><path d="M0 0l60 30M60 0L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30M60 0L0 30" clip-path="url(#ukt)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
     </div>
   </div>
 </header>
@@ -458,66 +459,122 @@ sq:{
  notice:"Ndihmë private për plotësim dhe përkthim. Nuk jemi zyrë shtetërore as zyrë avokatie dhe nuk japim këshilla juridike. Se cilat dokumente kërkohen saktësisht, e vendos zyra përgjegjëse.",
  lImpressum:"Impressum", lDatenschutz:"Mbrojtja e të dhënave", lWiderruf:"E drejta e tërheqjes", legalBack:"Kthehu",
  draft:"Draft. Këto të dhëna ende nuk janë të plota dhe ende nuk janë të vlefshme.", legalLang:"Teksti ligjor është vetëm në gjermanisht."
+},
+en:{
+ tagline:"Offices, letters, support",
+ heroEyebrow:"Help with the immigration office",
+ heroTitle:"Through German bureaucracy, together.",
+ heroText:"Your applications at the immigration office (Ausländerbehörde), without the stress: we fill them out together, submit them together, and letters are translated for you. If you like, we go to the appointment together. In German, Albanian and English.",
+ chip0:"Known by word of mouth", chip1:"Born and raised in Stuttgart", chip2:"German, Albanian & English", chip3:"Personal, not anonymous",
+ ctaStart:"Start a request", ctaMore:"Who is helping you?",
+ aboutEyebrow:"About me", aboutTitle:"How it all started",
+ about1:"I'm Erjon Gashi, born in Stuttgart, and I study economics.",
+ about2:"It all started with friends and family who needed help with their applications. It quickly became clear how hard this is for many people: forms only in German, letters full of official language, and deadlines that are easy to miss.",
+ about3:"Word got around: today most people come through a recommendation. Anyone who needs support gets it here, personally and in plain language.",
+ howEyebrow:"Process", howTitle:"How it works",
+ how1t:"Send a request", how1:"Choose what you need and leave your number. It takes about 2 minutes.",
+ how2t:"You get a call", how2:"Personal, no waiting line. Together we clarify which documents you need and what it costs.",
+ how3t:"We do it together", how3:"The application is filled out together and translated where needed. If you like, we go to the appointment together.",
+ formEyebrow:"Request", formTitle:"What do you need help with?", formSub:"Takes about 2 minutes and is non-binding.",
+ step:"Step", of:"of", next:"Next", back:"Back", send:"Send now", sending:"Sending …",
+ s1Title:"What do you need?", s1Hint:"Tap everything you need.",
+ deal:"",
+ popular:"Most requested", priceReq:"Price on request",
+ s1Note:"You decide which application you submit. You get help with filling out, translating and accompanying.",
+ s2Title:"How can we reach you?", name:"Your name", phone:"Your phone number", addr:"Your address (street, number, postcode, city)",
+ escortQ:"Accompaniment to the appointment, with translation on site?", escortNo:"No", escortYes:"Yes",
+ msg:"Is there anything else that matters? (optional)",
+ s4Title:"Is everything correct?", sumNeed:"You need", sumEscort:"Accompaniment to the appointment", yes:"Yes", no:"No",
+ sumName:"Name", sumPhone:"Phone", sumAddr:"Address", total:"Price",
+ consent:"My details may be stored for this request.",
+ startNow:"You may start right away. Once the work is done, I can no longer withdraw.",
+ s4Note:"Your request is still non-binding. The job only starts after a confirmation.",
+ errSvc:"Please first tap what you need.",
+ errContact:"Please enter your name, phone number and address.",
+ errStart:"Please tick both boxes before sending.",
+ errSend:"Sending didn't work. Please check your internet and tap „Send now“ again.",
+ doneTitle:"Thank you! Your request has arrived.", doneText:"You'll get a personal reply as soon as possible.", refLabel:"Your number:",
+ pvTitle:"Preview: nothing was sent.", stillMissing:"Please have these documents ready:",
+ shareQ:"Do you know someone who also needs help? Send them this page.", shareWa:"Send via WhatsApp", shareCopy:"Copy link", copied:"Link copied",
+ shareText:"Erjon helps with applications for the immigration office, in German, Albanian and English:",
+ faqEyebrow:"Questions", faqTitle:"Frequently asked questions",
+ q1:"Is this legal advice?", a1:"No. This is help with filling out, translating and accompanying. You decide which application you submit. For legal questions, a migration counselling service or a law firm is the right place.",
+ q2:"Can I do several applications at once?", a2:"Yes. Just tell us everything you need. We'll take care of it together in one appointment.",
+ q3:"What happens after my request?", a3:"You get a personal reply. Together we clarify which documents you need, and the price. The job only starts after a confirmation.",
+ q4:"Do you also come to the appointment?", a4:"Yes, for a fee. We go to the office together, and everything is translated for you on site.",
+ notice:"Private help with filling out forms and translating. We are not a government office or a law firm and do not give legal advice. Which documents are required is decided by the responsible authority.",
+ lImpressum:"Legal notice", lDatenschutz:"Privacy", lWiderruf:"Right of withdrawal", legalBack:"Back",
+ draft:"Draft. These details are not complete and not yet valid.", legalLang:"The legal text is only available in German."
 }};
 
 const DOCS = {
- pass:{de:"Reisepass (alle beschriebenen Seiten)",sq:"Pasaporta (të gjitha faqet e përdorura)"},
- passvisum:{de:"Reisepass mit Visum und Einreisestempel",sq:"Pasaporta me vizë dhe vulën e hyrjes"},
- eat:{de:"Aktueller Aufenthaltstitel (Vorder- und Rückseite)",sq:"Leja aktuale e qëndrimit (para dhe mbrapa)"},
- foto:{de:"Biometrisches Passfoto",sq:"Fotografi biometrike"},
- melde:{de:"Meldebescheinigung",sq:"Vërtetimi i adresës (Meldebescheinigung)"},
- miete:{de:"Mietvertrag mit Wohnungsgröße",sq:"Kontrata e qirasë me sipërfaqen e banesës"},
- arbeit:{de:"Arbeitsvertrag",sq:"Kontrata e punës"},
- lohn:{de:"Letzte 3 Gehaltsabrechnungen",sq:"3 fletëpagesat e fundit (Gehaltsabrechnung)"},
- kv:{de:"Nachweis der Krankenversicherung",sq:"Vërtetimi i sigurimit shëndetësor"},
- heirat:{de:"Heiratsurkunde (mit Übersetzung)",sq:"Certifikata e martesës (me përkthim)"},
- geburt:{de:"Geburtsurkunde (mit Übersetzung)",sq:"Certifikata e lindjes (me përkthim)"},
- sprache:{de:"Sprachzertifikat Deutsch",sq:"Certifikata e gjuhës gjermane"},
- rente:{de:"Rentenversicherungsverlauf",sq:"Pasqyra e sigurimit pensional (Rentenversicherungsverlauf)"},
- test:{de:"Einbürgerungstest oder „Leben in Deutschland“",sq:"Testi i shtetësisë ose „Leben in Deutschland“"},
- partner:{de:"Pass/Ausweis und Aufenthaltstitel des Ehepartners in Deutschland",sq:"Pasaporta ose letërnjoftimi dhe leja e qëndrimit e bashkëshortit/es në Gjermani"},
- gast:{de:"Passkopie des Gastes",sq:"Kopja e pasaportës së mysafirit"},
- ausweis:{de:"Eigener Ausweis oder Pass mit Aufenthaltstitel",sq:"Letërnjoftimi ose pasaporta juaj me leje qëndrimi"},
- neupass:{de:"Neuer Reisepass",sq:"Pasaporta e re"},
- altpass:{de:"Alter Reisepass",sq:"Pasaporta e vjetër"},
- stelle:{de:"„Erklärung zum Beschäftigungsverhältnis“ vom neuen Arbeitgeber",sq:"Formulari „Erklärung zum Beschäftigungsverhältnis“ nga punëdhënësi i ri"},
- kuend:{de:"Kündigung des alten Arbeitgebers (falls vorhanden)",sq:"Largimi nga puna e vjetër (nëse ka)"},
- brief:{de:"Brief oder E-Mail der Behörde (falls vorhanden)",sq:"Letra ose e-maili i zyrës (nëse ka)"},
- termin:{de:"Terminbestätigung",sq:"Konfirmimi i terminit"},
- sonst:{de:"Weitere Dokumente",sq:"Dokumente të tjera"}
+ pass:{de:"Reisepass (alle beschriebenen Seiten)",sq:"Pasaporta (të gjitha faqet e përdorura)",en:"Passport (all used pages)"},
+ passvisum:{de:"Reisepass mit Visum und Einreisestempel",sq:"Pasaporta me vizë dhe vulën e hyrjes",en:"Passport with visa and entry stamp"},
+ eat:{de:"Aktueller Aufenthaltstitel (Vorder- und Rückseite)",sq:"Leja aktuale e qëndrimit (para dhe mbrapa)",en:"Current residence permit (front and back)"},
+ foto:{de:"Biometrisches Passfoto",sq:"Fotografi biometrike",en:"Biometric passport photo"},
+ melde:{de:"Meldebescheinigung",sq:"Vërtetimi i adresës (Meldebescheinigung)",en:"Registration certificate (Meldebescheinigung)"},
+ miete:{de:"Mietvertrag mit Wohnungsgröße",sq:"Kontrata e qirasë me sipërfaqen e banesës",en:"Rental contract with flat size"},
+ arbeit:{de:"Arbeitsvertrag",sq:"Kontrata e punës",en:"Employment contract"},
+ lohn:{de:"Letzte 3 Gehaltsabrechnungen",sq:"3 fletëpagesat e fundit (Gehaltsabrechnung)",en:"Last 3 payslips"},
+ kv:{de:"Nachweis der Krankenversicherung",sq:"Vërtetimi i sigurimit shëndetësor",en:"Proof of health insurance"},
+ heirat:{de:"Heiratsurkunde (mit Übersetzung)",sq:"Certifikata e martesës (me përkthim)",en:"Marriage certificate (with translation)"},
+ geburt:{de:"Geburtsurkunde (mit Übersetzung)",sq:"Certifikata e lindjes (me përkthim)",en:"Birth certificate (with translation)"},
+ sprache:{de:"Sprachzertifikat Deutsch",sq:"Certifikata e gjuhës gjermane",en:"German language certificate"},
+ rente:{de:"Rentenversicherungsverlauf",sq:"Pasqyra e sigurimit pensional (Rentenversicherungsverlauf)",en:"Pension insurance record (Rentenversicherungsverlauf)"},
+ test:{de:"Einbürgerungstest oder „Leben in Deutschland“",sq:"Testi i shtetësisë ose „Leben in Deutschland“",en:"Naturalisation test or „Leben in Deutschland“"},
+ partner:{de:"Pass/Ausweis und Aufenthaltstitel des Ehepartners in Deutschland",sq:"Pasaporta ose letërnjoftimi dhe leja e qëndrimit e bashkëshortit/es në Gjermani",en:"Spouse's passport/ID and residence permit in Germany"},
+ gast:{de:"Passkopie des Gastes",sq:"Kopja e pasaportës së mysafirit",en:"Copy of the guest's passport"},
+ ausweis:{de:"Eigener Ausweis oder Pass mit Aufenthaltstitel",sq:"Letërnjoftimi ose pasaporta juaj me leje qëndrimi",en:"Your own ID or passport with residence permit"},
+ neupass:{de:"Neuer Reisepass",sq:"Pasaporta e re",en:"New passport"},
+ altpass:{de:"Alter Reisepass",sq:"Pasaporta e vjetër",en:"Old passport"},
+ stelle:{de:"„Erklärung zum Beschäftigungsverhältnis“ vom neuen Arbeitgeber",sq:"Formulari „Erklärung zum Beschäftigungsverhältnis“ nga punëdhënësi i ri",en:"„Erklärung zum Beschäftigungsverhältnis“ from the new employer"},
+ kuend:{de:"Kündigung des alten Arbeitgebers (falls vorhanden)",sq:"Largimi nga puna e vjetër (nëse ka)",en:"Termination from the old employer (if any)"},
+ brief:{de:"Brief oder E-Mail der Behörde (falls vorhanden)",sq:"Letra ose e-maili i zyrës (nëse ka)",en:"Letter or email from the office (if any)"},
+ termin:{de:"Terminbestätigung",sq:"Konfirmimi i terminit",en:"Appointment confirmation"},
+ sonst:{de:"Weitere Dokumente",sq:"Dokumente të tjera",en:"Other documents"}
 };
 
 const SERVICES = [
  {id:"verl",price:29,popular:true,docs:["pass","eat","foto","melde","miete","arbeit","lohn","kv"],
   de:["Aufenthaltstitel verlängern","Die Aufenthaltserlaubnis läuft bald ab."],
-  sq:["Vazhdimi i lejes së qëndrimit","Leja e qëndrimit skadon së shpejti."]},
+  sq:["Vazhdimi i lejes së qëndrimit","Leja e qëndrimit skadon së shpejti."],
+  en:["Extend residence permit", "Your residence permit expires soon."]},
  {id:"job",price:39,popular:true,docs:["pass","eat","arbeit","stelle","kuend"],
   de:["Arbeitgeberwechsel","Neue Stelle der Behörde melden oder erlauben lassen."],
-  sq:["Ndërrimi i punëdhënësit","Lajmërimi ose leja për vendin e ri të punës."]},
+  sq:["Ndërrimi i punëdhënësit","Lajmërimi ose leja për vendin e ri të punës."],
+  en:["Change of employer", "Report a new job to the office or get it approved."]},
  {id:"erst",price:39,docs:["passvisum","foto","melde","miete","arbeit","kv"],
   de:["Erste Aufenthaltserlaubnis","Nach der Einreise mit Visum."],
-  sq:["Leja e parë e qëndrimit","Pas hyrjes në Gjermani me vizë."]},
+  sq:["Leja e parë e qëndrimit","Pas hyrjes në Gjermani me vizë."],
+  en:["First residence permit", "After entering Germany with a visa."]},
  {id:"nieder",price:59,docs:["pass","eat","foto","miete","arbeit","lohn","rente","sprache","kv"],
   de:["Niederlassungserlaubnis","Unbefristeter Aufenthalt."],
-  sq:["Leje qëndrimi e përhershme","Niederlassungserlaubnis, pa afat."]},
+  sq:["Leje qëndrimi e përhershme","Niederlassungserlaubnis, pa afat."],
+  en:["Permanent settlement permit", "Niederlassungserlaubnis, unlimited stay."]},
  {id:"fam",price:59,docs:["pass","partner","heirat","geburt","miete","lohn","sprache","kv"],
   de:["Familiennachzug","Ehepartner oder Kinder nachholen."],
-  sq:["Bashkim familjar","Për bashkëshortin/en ose fëmijët."]},
+  sq:["Bashkim familjar","Për bashkëshortin/en ose fëmijët."],
+  en:["Family reunification", "Bring your spouse or children."]},
  {id:"ueber",price:29,docs:["neupass","altpass","eat","foto"],
   de:["Neuer Pass, Aufenthaltstitel übertragen","Der Titel muss in den neuen Pass."],
-  sq:["Pasaportë e re, bartja e lejes","Leja duhet të kalojë në pasaportën e re."]},
+  sq:["Pasaportë e re, bartja e lejes","Leja duhet të kalojë në pasaportën e re."],
+  en:["New passport, transfer permit", "The permit has to go into the new passport."]},
  {id:"fiktion",price:29,docs:["pass","eat","melde","brief"],
   de:["Fiktionsbescheinigung","Der Titel läuft ab, der Termin kommt später."],
-  sq:["Vërtetim i përkohshëm (Fiktionsbescheinigung)","Leja skadon, por termini është më vonë."]},
+  sq:["Vërtetim i përkohshëm (Fiktionsbescheinigung)","Leja skadon, por termini është më vonë."],
+  en:["Fiktionsbescheinigung", "Your permit expires, the appointment comes later."]},
  {id:"einb",price:59,docs:["pass","eat","geburt","sprache","test","rente","lohn","miete"],
   de:["Einbürgerung","Antrag auf die deutsche Staatsangehörigkeit."],
-  sq:["Shtetësia gjermane (Einbürgerung)","Aplikimi për shtetësinë gjermane."]},
+  sq:["Shtetësia gjermane (Einbürgerung)","Aplikimi për shtetësinë gjermane."],
+  en:["Naturalisation", "Application for German citizenship."]},
  {id:"begl",price:69,escort:true,docs:["termin","brief","pass","eat"],
   de:["Begleitung zum Termin","Gemeinsam zur Behörde, mit Übersetzung vor Ort."],
-  sq:["Shoqërim në termin","Bashkë në zyrë, me përkthim në vend."]},
+  sq:["Shoqërim në termin","Bashkë në zyrë, me përkthim në vend."],
+  en:["Accompaniment to the appointment", "Together to the office, with translation on site."]},
  {id:"sonst",docs:["brief"],
   de:["Anderes Anliegen","Kontaktformular, Rückfrage oder etwas anderes."],
-  sq:["Kërkesë tjetër","Formular kontakti, pyetje ose diçka tjetër."]}
+  sq:["Kërkesë tjetër","Formular kontakti, pyetje ose diçka tjetër."],
+  en:["Something else", "Contact, a question or anything else."]}
 ];
 
 let legal = "", lang = "de", step = 1, selected = [], escort = false, busy = false, scrollBefore = 0;
@@ -525,7 +582,7 @@ const $ = id => document.getElementById(id);
 const t = k => T[lang][k];
 const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
-try { const s = localStorage.getItem("bashke-lang"); if (s === "de" || s === "sq") lang = s; else if ((navigator.language||"").toLowerCase().startsWith("sq")) lang = "sq"; } catch(e){}
+try { const s = localStorage.getItem("bashke-lang"); if (s === "de" || s === "sq" || s === "en") lang = s; else { const nl = (navigator.language||"").toLowerCase(); if (nl.startsWith("sq")) lang = "sq"; else if (!nl.startsWith("de") && nl) lang = "en"; } } catch(e){}
 
 function hasEscortSvc(){ return selected.some(s => s.escort); }
 function escortBooked(){ return hasEscortSvc() || escort; }
@@ -546,6 +603,7 @@ function renderStatic(){
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   $("lang-de").setAttribute("aria-pressed", lang === "de");
   $("lang-sq").setAttribute("aria-pressed", lang === "sq");
+  $("lang-en").setAttribute("aria-pressed", lang === "en");
   $("wa").href = "https://wa.me/?text=" + encodeURIComponent(t("shareText") + " " + SITE_URL);
 }
 
