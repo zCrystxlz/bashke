@@ -363,7 +363,7 @@ footer .in{display:flex;flex-direction:column;gap:10px}
 /* ---- Einstellung: Adresse des Empfangs-Skripts. Leer = Vorschau, es wird nichts übertragen. ---- */
 const UPLOAD_ENDPOINT = "https://script.google.com/macros/s/AKfycbwwSUPV2ZeDTQMJT1CoklNLqnbvFDCH92Qnx2LyXf7JAb9w4mmgEkaBf3RPmppqw1KDLw/exec";
 /* ---- Angaben für Impressum und Datenschutz. Solange etwas leer ist, steht auf den Rechtsseiten "Entwurf". ---- */
-const OWNER = { name: "Erjon Gashi", street: "Vogelsangstraße 86", city: "70197 Stuttgart", email: "Antragshilfebashk@gmail.com", phone: "0176 93126192", host: "GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA", deleteDays: 30 };
+const OWNER = { name: "Erjon Gashi", street: "Vogelsangstraße 86", city: "70197 Stuttgart", email: "Antragshilfebashk@gmail.com", phone: "0176 93126192", ustid: "", host: "GitHub Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA", deleteDays: 30 };
 const SITE_URL = "https://zcrystxlz.github.io/bashke/";
 const ESCORT_PRICE = 69;
 
@@ -647,11 +647,12 @@ function renderSum(){
 
 function legalDoc(kind){
   const o = k => OWNER[k] || "[noch eintragen]";
-  const who = o("name") + "\nBashkë Antragshilfe\n" + o("street") + "\n" + o("city");
+  const who = o("name") + "\nBashkë\n" + o("street") + "\n" + o("city");
   const contact = "Telefon: " + o("phone") + "\nE-Mail: " + o("email");
   if (kind === "impressum") return [
     ["h1","Impressum"], ["p","Angaben gemäß § 5 DDG"], ["p", who],
     ["h2","Kontakt"], ["p", contact],
+    ...(OWNER.ustid ? [["h2","Umsatzsteuer-ID"], ["p","Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: " + OWNER.ustid]] : []),
     ["h2","Was wir tun und was nicht"], ["p","Wir helfen beim Ausfüllen von Anträgen, übersetzen und begleiten zu Terminen. Wir sind keine Behörde und keine Anwaltskanzlei. Wir bieten keine Rechtsberatung und prüfen nicht, welcher Antrag im Einzelfall der richtige ist."],
     ["h2","Verbraucherstreitbeilegung"], ["p","Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil."]];
   if (kind === "datenschutz") return [
