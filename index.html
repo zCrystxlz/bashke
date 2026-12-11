@@ -185,6 +185,10 @@ textarea{min-height:90px;resize:vertical}
 .linkbtn{font:600 .95rem var(--body);color:var(--brand);background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 footer{padding-block:32px 40px;font-size:.88rem;color:var(--muted)}
 footer .in{display:flex;flex-direction:column;gap:10px}
+.insta{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font:600 .95rem var(--body);color:var(--brand);text-decoration:none;padding:6px 0}
+.insta:hover{text-decoration:underline;text-underline-offset:3px}
+.insta svg{width:20px;height:20px;flex:none}
+p .insta{display:inline-flex;vertical-align:middle;padding:0}
 .links{display:flex;flex-wrap:wrap;gap:4px 18px}
 </style>
 
@@ -321,6 +325,7 @@ footer .in{display:flex;flex-direction:column;gap:10px}
             <a class="btn main" id="wa" target="_blank" rel="noopener" data-i18n="shareWa"></a>
             <button class="btn" type="button" id="copy" data-i18n="shareCopy"></button>
             <p class="muted small" id="copy-url" hidden></p>
+            <p class="muted small"><span data-i18n="instaQ"></span> <a class="insta" href="https://www.instagram.com/bashke.de/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/></svg><span>@bashke.de</span></a></p>
           </div>
         </section>
 
@@ -360,6 +365,7 @@ footer .in{display:flex;flex-direction:column;gap:10px}
 
 <footer>
   <div class="in">
+    <a class="insta" href="https://www.instagram.com/bashke.de/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r=".6" fill="currentColor"/></svg><span>@bashke.de</span></a>
     <p data-i18n="notice"></p>
     <nav class="links">
       <button type="button" class="linkbtn" data-legal="impressum" data-i18n="lImpressum"></button>
@@ -413,7 +419,7 @@ de:{
  errSend:"Das Senden hat nicht geklappt. Bitte Internet prüfen und noch einmal auf „Jetzt senden“ tippen.",
  doneTitle:"Danke! Ihre Anfrage ist angekommen.", doneText:"Sie bekommen so schnell wie möglich eine persönliche Rückmeldung.", refLabel:"Ihre Nummer:",
  pvTitle:"Vorschau: Es wurde nichts gesendet.", stillMissing:"Bitte halten Sie diese Unterlagen bereit:",
- shareQ:"Kennen Sie jemanden, der auch Hilfe braucht? Schicken Sie ihm diese Seite.", shareWa:"Per WhatsApp schicken", shareCopy:"Link kopieren", copied:"Link kopiert",
+ instaQ:"Tipps rund um Aufenthaltstitel gibt es auf Instagram:", shareQ:"Kennen Sie jemanden, der auch Hilfe braucht? Schicken Sie ihm diese Seite.", shareWa:"Per WhatsApp schicken", shareCopy:"Link kopieren", copied:"Link kopiert",
  shareText:"Erjon hilft bei Anträgen für die Ausländerbehörde, auf Deutsch und Albanisch:",
  faqEyebrow:"Fragen", faqTitle:"Häufige Fragen",
  q1:"Ist das eine Rechtsberatung?", a1:"Nein. Es geht um Hilfe beim Ausfüllen, Übersetzen und Begleiten. Welchen Antrag Sie stellen, entscheiden Sie selbst. Bei rechtlichen Fragen ist eine Migrationsberatung oder eine Anwaltskanzlei die richtige Stelle.",
@@ -459,7 +465,7 @@ sq:{
  errSend:"Dërgimi nuk funksionoi. Kontrolloni internetin dhe prekni përsëri „Dërgo tani“.",
  doneTitle:"Faleminderit! Kërkesa juaj arriti.", doneText:"Do të merrni sa më shpejt një përgjigje personale.", refLabel:"Numri juaj:",
  pvTitle:"Parapamje: Asgjë nuk u dërgua.", stillMissing:"Ju lutem përgatitni këto dokumente:",
- shareQ:"A njihni dikë që ka nevojë për ndihmë? Dërgojani këtë faqe.", shareWa:"Dërgo me WhatsApp", shareCopy:"Kopjo linkun", copied:"Linku u kopjua",
+ instaQ:"Këshilla për lejet e qëndrimit gjeni në Instagram:", shareQ:"A njihni dikë që ka nevojë për ndihmë? Dërgojani këtë faqe.", shareWa:"Dërgo me WhatsApp", shareCopy:"Kopjo linkun", copied:"Linku u kopjua",
  shareText:"Erjoni ndihmon me aplikimet për zyrën e të huajve, në gjermanisht dhe shqip:",
  faqEyebrow:"Pyetje", faqTitle:"Pyetje të shpeshta",
  q1:"A është kjo këshillë juridike?", a1:"Jo. Bëhet fjalë për ndihmë me plotësimin, përkthimin dhe shoqërimin. Se cilin aplikim bëni, e vendosni vetë. Për pyetje juridike vendi i duhur është një këshillim për migrantë ose një zyrë avokatie.",
@@ -505,7 +511,7 @@ en:{
  errSend:"Sending didn't work. Please check your internet and tap „Send now“ again.",
  doneTitle:"Thank you! Your request has arrived.", doneText:"You'll get a personal reply as soon as possible.", refLabel:"Your number:",
  pvTitle:"Preview: nothing was sent.", stillMissing:"Please have these documents ready:",
- shareQ:"Do you know someone who also needs help? Send them this page.", shareWa:"Send via WhatsApp", shareCopy:"Copy link", copied:"Link copied",
+ instaQ:"Tips on residence permits on Instagram:", shareQ:"Do you know someone who also needs help? Send them this page.", shareWa:"Send via WhatsApp", shareCopy:"Copy link", copied:"Link copied",
  shareText:"Erjon helps with applications for the immigration office, in German, Albanian and English:",
  faqEyebrow:"Questions", faqTitle:"Frequently asked questions",
  q1:"Is this legal advice?", a1:"No. This is help with filling out, translating and accompanying. You decide which application you submit. For legal questions, a migration counselling service or a law firm is the right place.",
