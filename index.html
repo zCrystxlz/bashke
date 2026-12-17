@@ -663,7 +663,7 @@ function renderSum(){
 
 function legalDoc(kind){
   const o = k => OWNER[k] || "[noch eintragen]";
-  const who = o("name") + "\nBashkë\n" + o("street") + "\n" + o("city");
+  const who = "Bashkë\nInhaber: " + o("name") + "\n" + o("street") + "\n" + o("city");
   const contact = "Telefon: " + o("phone") + "\nE-Mail: " + o("email");
   if (kind === "impressum") return [
     ["h1","Impressum"], ["p","Angaben gemäß § 5 DDG"], ["p", who],
