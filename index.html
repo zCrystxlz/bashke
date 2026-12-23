@@ -138,6 +138,7 @@ p{margin:0}
 .svc .price{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .svc[aria-pressed="true"]{border-color:var(--ok);background:var(--ok-bg)}
 .svc[aria-pressed="true"] .tick{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.svc.grp{border-style:dashed}.svc.grp .tick{font-weight:700;border-style:solid}.svc.sub{border-left:6px solid var(--mark)}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label,.q{font-weight:600;font-size:1.02rem}
 input[type=text],input[type=tel],textarea{font:inherit;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:14px;width:100%}
@@ -587,6 +588,30 @@ const SERVICES = [
   de:["Begleitung zum Termin","Gemeinsam zur Behörde, mit Übersetzung vor Ort."],
   sq:["Shoqërim në termin","Bashkë në zyrë, me përkthim në vend."],
   en:["Accompaniment to the appointment", "Together to the office, with translation on site."]},
+ {id:"kg",group:"more",docs:["pass","eat","geburt","melde","lohn"],
+  de:["Kindergeld und Elterngeld","Anträge bei Familienkasse und L-Bank."],
+  sq:["Kindergeld dhe Elterngeld","Kërkesat te Familienkasse dhe L-Bank."],
+  en:["Child benefit and parental allowance","Applications to the Familienkasse and L-Bank."]},
+ {id:"wohn",group:"more",docs:["pass","eat","melde","miete","lohn"],
+  de:["Wohngeld","Zuschuss zur Miete beantragen."],
+  sq:["Wohngeld","Ndihmë për qiranë."],
+  en:["Housing benefit","Apply for help with your rent."]},
+ {id:"fs",group:"more",docs:["pass","eat","melde","foto","sonst"],
+  de:["Führerschein umschreiben","Führerschein aus Kosovo oder Albanien in einen deutschen."],
+  sq:["Këmbimi i patentës","Patenta nga Kosova ose Shqipëria në patentë gjermane."],
+  en:["Exchange driving licence","From a Kosovo or Albanian licence to a German one."]},
+ {id:"jc",group:"more",docs:["pass","eat","melde","miete","lohn","brief"],
+  de:["Jobcenter und Bürgergeld","Anträge, Briefe und Formulare."],
+  sq:["Jobcenter dhe Bürgergeld","Kërkesa, letra dhe formularë."],
+  en:["Jobcenter and citizen's benefit","Applications, letters and forms."]},
+ {id:"kvr",group:"more",docs:["pass","brief"],
+  de:["Krankenkasse und Rentenversicherung","Briefe verstehen und Formulare ausfüllen."],
+  sq:["Sigurimi shëndetësor dhe pensioni","Kuptimi i letrave dhe plotësimi i formularëve."],
+  en:["Health insurance and pension","Understand letters and fill in forms."]},
+ {id:"anerk",group:"more",docs:["pass","sonst"],
+  de:["Anerkennung ausländischer Abschlüsse","Diplom oder Beruf aus dem Ausland anerkennen lassen."],
+  sq:["Njohja e diplomës","Njohja e diplomës ose e profesionit nga jashtë."],
+  en:["Recognition of foreign qualifications","Get a degree or profession from abroad recognised."]},
  {id:"sonst",docs:["brief"],
   de:["Anderes Anliegen","Kontaktformular, Rückfrage oder etwas anderes."],
   sq:["Kërkesë tjetër","Formular kontakti, pyetje ose diçka tjetër."],
@@ -625,7 +650,7 @@ function renderStatic(){
 
 function renderServices(){
   const box = $("services"); box.textContent = "";
-  SERVICES.forEach(s => {
+  const mk = (s, sub) => {
     const b = document.createElement("button");
     b.type = "button"; b.className = "svc"; b.id = "svc-" + s.id;
     b.setAttribute("aria-pressed", selected.includes(s));
@@ -640,8 +665,36 @@ function renderServices(){
       selected = selected.includes(s) ? selected.filter(x => x !== s) : selected.concat(s);
       showErr(""); renderServices(); $("svc-" + s.id).focus();
     });
-    box.append(b);
+    if (sub) b.classList.add("sub");
+    return b;
+  };
+  const anySel = selected.some(x => x.group);
+  SERVICES.filter(s => !s.group).forEach(s => {
+    if (s.id === "sonst") {
+      box.append(mkGroup(moreOpen || anySel));
+      if (moreOpen || anySel) SERVICES.filter(x => x.group).forEach(x => box.append(mk(x, true)));
+    }
+    box.append(mk(s));
   });
+}
+
+var moreOpen = false;
+const MORE = {
+  de:["Weitere Behörden","Kindergeld, Führerschein, Jobcenter und mehr – antippen zum Aufklappen."],
+  sq:["Zyra të tjera","Kindergeld, patenta, Jobcenter e më shumë – kliko për t'i hapur."],
+  en:["Other offices","Child benefit, driving licence, Jobcenter and more – tap to open."]
+};
+function mkGroup(open){
+  const g = document.createElement("button");
+  g.type = "button"; g.className = "svc grp"; g.id = "svc-more";
+  g.setAttribute("aria-expanded", open);
+  const tick = document.createElement("span"); tick.className = "tick"; tick.textContent = open ? "−" : "+"; tick.setAttribute("aria-hidden", "true");
+  const txt = document.createElement("span"); txt.className = "txt";
+  const n = document.createElement("b"); n.textContent = MORE[lang][0];
+  const d = document.createElement("small"); d.textContent = MORE[lang][1];
+  txt.append(n, d); g.append(tick, txt);
+  g.addEventListener("click", () => { moreOpen = !moreOpen; renderServices(); $("svc-more").focus(); });
+  return g;
 }
 
 function renderEscort(){
