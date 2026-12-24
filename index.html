@@ -191,6 +191,7 @@ footer .in{display:flex;flex-direction:column;gap:10px}
 .insta svg{width:20px;height:20px;flex:none}
 p .insta{display:inline-flex;vertical-align:middle;padding:0}
 .links{display:flex;flex-wrap:wrap;gap:4px 18px}
+.paynote{background:var(--mark);color:var(--mark-ink);border-radius:14px;padding:14px 16px;margin:14px 0;display:flex;flex-direction:column;gap:6px}.paynote strong{font:700 1.08rem var(--display)}.paynote p{margin:0;line-height:1.45}
 </style>
 
 <style id="anim-css">
@@ -329,6 +330,8 @@ p .insta{display:inline-flex;vertical-align:middle;padding:0}
         <section class="step" id="step-3" hidden>
           <h3 tabindex="-1" data-i18n="s4Title"></h3>
           <dl class="sum" id="sum"></dl>
+          <div class="paynote" id="pay-note"><strong data-i18n="payTitle"></strong><p data-i18n="payText"></p></div>
+          <label class="consent" id="pay-box"><input type="checkbox" id="f-pay"><span data-i18n="payOk"></span></label>
           <label class="consent" id="consent-box"><input type="checkbox" id="f-consent"><span data-i18n="consent"></span></label>
           <label class="consent" id="start-box"><input type="checkbox" id="f-start"><span data-i18n="startNow"></span></label>
           <div class="inlinks">
@@ -369,6 +372,7 @@ p .insta{display:inline-flex;vertical-align:middle;padding:0}
         <h2 data-i18n="faqTitle"></h2>
       </div>
       <div class="faq">
+        <details><summary data-i18n="faqPayQ"></summary><p data-i18n="faqPayA"></p></details>
         <details><summary data-i18n="q1"></summary><p data-i18n="a1"></p></details>
         <details><summary data-i18n="q2"></summary><p data-i18n="a2"></p></details>
         <details><summary data-i18n="q3"></summary><p data-i18n="a3"></p></details>
@@ -434,7 +438,12 @@ de:{
  msg:"Gibt es noch etwas, das wichtig ist? (freiwillig)",
  s4Title:"Stimmt alles?", sumNeed:"Sie brauchen", sumEscort:"Begleitung zum Termin", yes:"Ja", no:"Nein",
  sumName:"Name", sumPhone:"Telefon", sumAddr:"Adresse", total:"Preis",
- consent:"Meine Angaben dürfen für diese Anfrage gespeichert werden.",
+ payTitle:"Unsere Hilfe ist kostenpflichtig.",
+  payText:"Weil jedes Anliegen unterschiedlich viel Aufwand ist, nennen wir Ihnen den Preis persönlich, bevor wir anfangen. Wir beginnen erst, wenn Sie zugestimmt haben. Bezahlt wird unsere Arbeit (Vorbereiten, Ausfüllen, Einreichen), nicht das Ergebnis: Der Preis gilt auch, wenn die Behörde den Termin über eine andere Anfrage vergibt. Einen Termin oder eine Entscheidung der Behörde können wir nicht garantieren.",
+  payOk:"Ich habe verstanden, dass die Hilfe kostenpflichtig ist.",
+  faqPayQ:"Was kostet die Hilfe?",
+  faqPayA:"Unsere Hilfe ist kostenpflichtig. Der Preis hängt vom Aufwand ab, deshalb nennen wir ihn Ihnen persönlich, bevor wir anfangen. Erst wenn Sie zustimmen, beginnen wir. Bezahlt wird die Arbeit, nicht das Ergebnis, denn über Termine und Anträge entscheidet allein die Behörde.",
+  consent:"Meine Angaben dürfen für diese Anfrage gespeichert werden.",
  startNow:"Sie dürfen sofort beginnen. Ist die Arbeit erledigt, kann ich nicht mehr widerrufen.",
  s4Note:"Ihre Anfrage ist noch unverbindlich. Der Auftrag beginnt erst nach einer Bestätigung.",
  errSvc:"Bitte tippen Sie zuerst auf das, was Sie brauchen.",
@@ -480,7 +489,12 @@ sq:{
  msg:"A ka diçka tjetër të rëndësishme? (nuk është e detyrueshme)",
  s4Title:"A është gjithçka në rregull?", sumNeed:"Ju duhet", sumEscort:"Shoqërim në termin", yes:"Po", no:"Jo",
  sumName:"Emri", sumPhone:"Telefoni", sumAddr:"Adresa", total:"Çmimi",
- consent:"Të dhënat e mia mund të ruhen për këtë kërkesë.",
+ payTitle:"Ndihma jonë është me pagesë.",
+  payText:"Meqë çdo rast kërkon punë të ndryshme, çmimin jua themi personalisht para se të fillojmë. Fillojmë vetëm pasi të keni pranuar. Paguhet puna jonë (përgatitja, plotësimi, dorëzimi), jo rezultati: çmimi vlen edhe nëse zyra e jep takimin përmes një kërkese tjetër. Nuk mund të garantojmë takim ose vendim të zyrës.",
+  payOk:"E kuptoj që ndihma është me pagesë.",
+  faqPayQ:"Sa kushton ndihma?",
+  faqPayA:"Ndihma jonë është me pagesë. Çmimi varet nga puna që kërkon rasti juaj, prandaj jua themi personalisht para se të fillojmë. Fillojmë vetëm pasi të pranoni. Paguhet puna, jo rezultati, sepse për takimet dhe kërkesat vendos vetëm zyra.",
+  consent:"Të dhënat e mia mund të ruhen për këtë kërkesë.",
  startNow:"Mund të filloni menjëherë. Kur puna të jetë kryer, nuk mund të tërhiqem më.",
  s4Note:"Kërkesa juaj ende nuk është detyruese. Porosia fillon vetëm pas konfirmimit.",
  errSvc:"Ju lutem prekni së pari atë që ju duhet.",
@@ -526,7 +540,12 @@ en:{
  msg:"Is there anything else that matters? (optional)",
  s4Title:"Is everything correct?", sumNeed:"You need", sumEscort:"Accompaniment to the appointment", yes:"Yes", no:"No",
  sumName:"Name", sumPhone:"Phone", sumAddr:"Address", total:"Price",
- consent:"My details may be stored for this request.",
+ payTitle:"Our help is not free.",
+  payText:"Because every case takes a different amount of work, we tell you the price personally before we start. We only begin once you have agreed. You pay for our work (preparing, filling in, submitting), not for the outcome: the price also applies if the office gives the appointment through another request. We cannot guarantee an appointment or a decision by the office.",
+  payOk:"I understand that the help is paid.",
+  faqPayQ:"How much does the help cost?",
+  faqPayA:"Our help is paid. The price depends on the work involved, so we tell you personally before we start. We only begin once you agree. You pay for the work, not the result, because only the office decides on appointments and applications.",
+  consent:"My details may be stored for this request.",
  startNow:"You may start right away. Once the work is done, I can no longer withdraw.",
  s4Note:"Your request is still non-binding. The job only starts after a confirmation.",
  errSvc:"Please first tap what you need.",
@@ -806,9 +825,9 @@ function valid(){
     if (fs.some(f => !f.value.trim())){ showErr(t("errContact")); return false; }
   }
   if (step === 3){
-    const ok = $("f-consent").checked, ok2 = $("f-start").checked;
-    $("consent-box").classList.toggle("bad", !ok); $("start-box").classList.toggle("bad", !ok2);
-    if (!ok || !ok2){ showErr(t("errStart")); return false; }
+    const ok = $("f-consent").checked, ok2 = $("f-start").checked, ok3 = $("f-pay").checked;
+    $("consent-box").classList.toggle("bad", !ok); $("start-box").classList.toggle("bad", !ok2); $("pay-box").classList.toggle("bad", !ok3);
+    if (!ok || !ok2 || !ok3){ showErr(t("errStart")); return false; }
   }
   return true;
 }
